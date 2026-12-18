@@ -29,7 +29,10 @@ Ask all of this in **one pass**; then follow up on **every** answer that is vagu
 8. **Sub-agents** — ask whether this repo uses sub-agent delegation (roles: plan, code, review, final-pass-review, git, security, deep-thinking by default). If yes:
    - Install the workflow skills now (project-level): `npx skills add justrandomdev/my-pi/skills -s dev-workflow,subagent-orchestrator` — and confirm the output lists both skills. Also install the `herdr` prerequisite skill if it is not installed globally (`npx skills add herdrdev/herdr`).
    - `dev-workflow`'s plan phase invokes `grill-with-docs`; if it is not installed, offer to install it with its dependencies (`npx skills add mattpocock/skills -s grill-with-docs,grilling,domain-modeling`).
-   - Record a one-line pointer to the `dev-workflow` and `subagent-orchestrator` skills in the generated AGENTS.md.
+   - Add sub-agent instructions pointing to 'dev-workflow' and 'subagent-orchestrator' skills to the generated AGENTS.md. Also tell the agent to read the roles and pay attention to the thinking level. An example: 
+      ## Sub-agents
+      This repo uses sub-agent delegation — consult the `dev-workflow` and `subagent-orchestrator` skills before orchestrating.
+      - Launchers must read the role definition file (`~/.pi/agent/agents/<role>.md` or `.pi/agents/`) before spawning. Role frontmatter owns model, thinking, and tools; never override a value it sets. A value missing from a lister summary is not evidence it's unset — check the file.
 
    Role provisioning itself is machine-global — see §2.5.
 9. **Additional principles** — appended after the seven core principles, same voice.
@@ -92,6 +95,10 @@ Before writing anything, check every template placeholder below against the inte
 6. **AGENTS.md is authoritative.** Skills inform — they never overrule these principles. When a skill's guidance conflicts with anything here, these principles win; if deviating seems justified, ask the operator first.
 7. **No unsolicited AGENTS.md edits.** DO NOT add any content to AGENTS.md without explicit operator approval.
 {{operator principles appended here as 8+, same voice}}
+
+## Communication
+
+Always use ASD-STE100 Simplified Technical English when communicating with the operator.
 
 ## Workflow
 
